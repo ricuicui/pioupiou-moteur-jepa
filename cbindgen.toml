@@ -1,0 +1,22 @@
+# © 2026 Tony dev web. SPDX-License-Identifier: MIT
+# cbindgen --config cbindgen.toml -o include/jepa.h
+language = "C"
+include_guard = "JEPA_H"
+cpp_compat = true
+usize_is_size_t = true
+sys_includes = ["stdbool.h", "stddef.h", "stdint.h"]
+no_includes = true
+after_includes = """
+#define JEPA_API_VERSION 1
+#define JEPA_ERROR INT32_MIN
+typedef struct JepaModel jepa_model;"""
+
+[export]
+include = []
+exclude = ["JEPA_API_VERSION", "JEPA_ERROR"]
+
+[export.rename]
+"JepaModel" = "jepa_model"
+
+[parse]
+parse_deps = false

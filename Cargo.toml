@@ -1,0 +1,38 @@
+# © 2026 Tony dev web. SPDX-License-Identifier: MIT
+[package]
+name = "pioupiou-moteur-jepa"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["Tony dev web"]
+description = "Pioupiou moteur JEPA: CPU inference engine for JEPA text encoders stored as GGUF files, with an OpenAI-compatible server and a stable C API."
+license = "MIT"
+publish = false
+
+[lib]
+name = "moteur_jepa"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[features]
+default = ["server"]
+# The HTTP server (jepa-server, module `server`). The library itself only needs memmap2.
+server = ["dep:serde_json"]
+
+[dependencies]
+memmap2 = "0.9"
+serde_json = { version = "1", optional = true }
+
+[[bin]]
+name = "jepa-server"
+required-features = ["server"]
+
+[[bin]]
+name = "jepa-cli"
+
+[[bin]]
+name = "jepa-gguf"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind"

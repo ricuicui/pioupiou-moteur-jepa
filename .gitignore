@@ -1,0 +1,5 @@
+# © 2026 Tony dev web. SPDX-License-Identifier: MIT
+/target
+/dist
+/models
+__pycache__/
