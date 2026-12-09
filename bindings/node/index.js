@@ -1,6 +1,6 @@
 // © 2026 Tony dev web. SPDX-License-Identifier: MIT
 // Node bindings of Pioupiou moteur JEPA, through the C API (include/jepa.h) and koffi.
-// Status: written without Node at hand, not yet run or tested.
+// Status: tested on macOS arm64 (Node 26).
 'use strict';
 
 const path = require('path');
