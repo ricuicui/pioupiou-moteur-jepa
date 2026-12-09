@@ -4,6 +4,7 @@
     cargo build --release
     python3 bindings/python/build_wheel.py
 """
+import os
 from setuptools import setup
 from setuptools.dist import Distribution
 
@@ -37,6 +38,12 @@ setup(
     description="Python bindings of Pioupiou moteur JEPA (CPU inference of JEPA text encoders, GGUF files)",
     packages=["moteur_jepa"],
     package_data={"moteur_jepa": ["*.dylib", "*.so", "*.dll"]},
+    long_description=open(os.path.join(os.path.dirname(__file__), "README.md"), encoding="utf-8").read(),
+    long_description_content_type="text/markdown",
+    author="Tony dev web",
+    url="https://ricuicui.com/modeles/pioupiou-moteur-jepa",
+    project_urls={"Source": "https://github.com/ricuicui/pioupiou-moteur-jepa"},
+    keywords=["jepa", "embeddings", "gguf", "inference"],
     python_requires=">=3.8",
     license="MIT",
     distclass=BinaryDistribution,
