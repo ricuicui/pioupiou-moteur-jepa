@@ -7,7 +7,12 @@ rust-version = "1.88"
 authors = ["Tony dev web"]
 description = "Pioupiou moteur JEPA: CPU inference engine for JEPA text encoders stored as GGUF files, with an OpenAI-compatible server and a stable C API."
 license = "MIT"
-publish = false
+repository = "https://github.com/ricuicui/pioupiou-moteur-jepa"
+homepage = "https://ricuicui.com/modeles/pioupiou-moteur-jepa"
+readme = "README.md"
+keywords = ["jepa", "embeddings", "gguf", "inference", "llm"]
+categories = ["science", "text-processing", "command-line-utilities"]
+exclude = ["models/", "dist/", "bindings/node/node_modules/", "bindings/node/*.dylib", "Dockerfile", ".dockerignore"]
 
 [lib]
 name = "moteur_jepa"
