@@ -3,6 +3,8 @@
 
 **English** · [Français](README.fr.md)
 
+Website: https://ricuicui.com/modeles/pioupiou-moteur-jepa
+
 `pioupiou-moteur-jepa`: the engine only. The Pioupiou models themselves (weights, training,
 data) are not part of this project and are not distributed.
 
