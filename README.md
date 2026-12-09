@@ -1,6 +1,8 @@
 <!-- © 2026 Tony dev web. SPDX-License-Identifier: MIT -->
 # Pioupiou moteur JEPA
 
+**English** · [Français](README.fr.md)
+
 `pioupiou-moteur-jepa`: the engine only. The Pioupiou models themselves (weights, training,
 data) are not part of this project and are not distributed.
 
@@ -219,6 +221,6 @@ cargo run --release --example bench      # speed
 ## Not yet
 
 - Go and Node bindings compiled and tested (written, no toolchain at hand).
-- `.github/workflows/ci.yml` is written but has never run.
+- Continuous integration.
 - A trained model on public data.
 - Text generation endpoints: a JEPA encoder does not generate text.
