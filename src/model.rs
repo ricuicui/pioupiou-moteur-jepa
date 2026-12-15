@@ -312,6 +312,12 @@ impl Model {
         use tensors::*;
         match g.get_str(keys::ARCHITECTURE) {
             Some(ARCH) => {}
+            Some("pioupiou-jepa") => {
+                return Err("this is the full Pioupiou JEPA model, not a single JEPA encoder: run it with the Rust engine shipped with it \
+                            (https://github.com/ricuicui/pioupiou-jepa) / c'est le modèle Pioupiou JEPA complet, pas un encodeur JEPA seul : \
+                            lancez-le avec le moteur Rust fourni avec lui (https://github.com/ricuicui/pioupiou-jepa)"
+                    .into())
+            }
             Some(a) => return Err(format!("this is a {a:?} model, not a JEPA encoder")),
             None => return Err(format!("missing metadata {}", keys::ARCHITECTURE)),
         }
@@ -722,5 +728,8 @@ mod tests {
         let mut w = Weights::random(small(false), 1).to_gguf("t", TensorType::F16, TensorType::F16).unwrap();
         w.set(keys::ARCHITECTURE, Value::String("llama".into()));
         assert!(Model::from_bytes(w.to_bytes().unwrap()).is_err());
+        w.set(keys::ARCHITECTURE, Value::String("pioupiou-jepa".into()));
+        let e = Model::from_bytes(w.to_bytes().unwrap()).err().unwrap();
+        assert!(e.contains("github.com/ricuicui/pioupiou-jepa"), "{e}");
     }
 }
